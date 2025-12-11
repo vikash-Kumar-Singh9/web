@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story | Couple Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e63946;
+            --secondary: #f1faee;
+            --accent: #a8dadc;
+            --dark: #1d3557;
+            --light: #f8f9fa;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #457b9d 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0icGF0dGVybiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoNDUpIj48cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            opacity: 0.9;
+        }
+
+        .heart-icon {
+            color: var(--primary);
+            margin: 0 10px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+
+            5% {
+                transform: scale(1.1);
+            }
+
+            10% {
+                transform: scale(1);
+            }
+
+            15% {
+                transform: scale(1.2);
+            }
+
+            20% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 80px 0;
+            background-color: var(--secondary);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-quote {
+            padding: 20px;
+            position: relative;
+        }
+
+        .gallery-quote p {
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .gallery-quote .quote-icon {
+            color: var(--accent);
+            font-size: 1.5rem;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            opacity: 0.7;
+        }
+
+        .gallery-date {
+            font-size: 0.9rem;
+            color: #777;
+            display: flex;
+            align-items: center;
+        }
+
+        .gallery-date i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+
+        /* Quotes Section */
+        .quotes-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .quotes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .quote-card {
+            background: linear-gradient(145deg, #f1faee, #e9f5e6);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .quote-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .quote-card::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: var(--accent);
+            opacity: 0.5;
+        }
+
+        .quote-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--dark);
+            margin-bottom: 20px;
+            padding-left: 10px;
+        }
+
+        .quote-author {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 2px solid var(--accent);
+        }
+
+        .author-info h4 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+            background-color: var(--secondary);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .love-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-container {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                margin-top: 15px;
+            }
+
+            .nav-links li {
+                margin: 0 10px;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .gallery-container,
+            .quotes-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Lightbox Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow: auto;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 80%;
+            margin-top: 50px;
+            border-radius: 5px;
+        }
+
+        .modal-caption {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .modal-caption h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <h1>Our Love Story <i class="fas fa-heart heart-icon"></i></h1>
+            <p>A journey of love, laughter, and unforgettable moments captured in pictures and words.</p>
+            <p>Scroll down to explore our gallery of memories and the quotes that define our relationship.</p>
+        </div>
+
+    </header>
+
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">Love<span>Story</span></div>
+            <ul class="nav-links">
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#quotes">Quotes</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Gallery</h2>
+                <p>Memorable moments from our journey together</p>
+            </div>
+            <div class="gallery-container">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item">
+                    <img src="1.png" alt="Couple meet" class="gallery-img">
+                    <div class="gallery-quote">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"The best thing to hold onto in life is each other."</p>
+                        <div class="gallery-date">
+                            <i class="far fa-calendar-alt"></i> 8 oct 2023 | First Meet
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item">
+                    <img src="2.jpg" alt="you and me" class="gallery-img">
+                    <div class="gallery-quote">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"We loved with a love that was more than love."</p>
+                        <div class="gallery-date">
+                            <i class="far fa-calendar-alt"></i> 1 March 2024 | You and Me
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item">
+                    <img src="3.jpg" alt="Coupletogether" class="gallery-img">
+                    <div class="gallery-quote">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"Love is not about how many days, months, or years you have been together. Love is about how
+                            much you love each other every single day."</p>
+                        <div class="gallery-date">
+                            <i class="far fa-calendar-alt"></i> 6 March 2024 | Chill Mode
+                        </div>
+                    </div>
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item">
+                    <img src="4.png" alt="Couple celebrating anniversary" class="gallery-img">
+                    <div class="gallery-quote">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"In all the world, there is no heart for me like yours. In all the world, there is no love
+                            for you like mine."</p>
+                        <div class="gallery-date">
+                            <i class="far fa-calendar-alt"></i> 14 April 2024 | YOu and ME With Gup Sup
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5-->
+                <div class="gallery-item">
+                    <img src="5.jpg" alt="Couple celebrating" class="gallery-img">
+                    <div class="gallery-quote">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"In all the world, there is no heart for me like yours. In all the world, there is no love
+                            for you like mine."</p>
+                        <div class="gallery-date">
+                            <i class="far fa-calendar-alt"></i> 17 April 2024 | Khir Puri Day
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item">
+                    <img src="6.jpg" alt="Couple walking in the city" class="gallery-img">
+                    <div class="gallery-quote">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"You are my today and all of my tomorrows."</p>
+                        <div class="gallery-date">
+                            <i class="far fa-calendar-alt"></i> 31 July 2024 | City Exploration
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item">
+                    <img src="7.jpg" alt="Couple" class="gallery-img">
+                    <div class="gallery-quote">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"I saw that you were perfect, and so I loved you. Then I saw that you were not perfect and I
+                            loved you even more."</p>
+                        <div class="gallery-date">
+                            <i class="far fa-calendar-alt"></i> 1 Aug 2024 | with
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 8 -->
+                <div class="gallery-item">
+                    <img src="8.jpg" alt="Couple walking in the city" class="gallery-img">
+                    <div class="gallery-quote">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"You are my today and all of my tomorrows."</p>
+                        <div class="gallery-date">
+                            <i class="far fa-calendar-alt"></i> 2 July 2025 | After long time
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 9 -->
+                <div class="gallery-item">
+                    <img src="9.png" alt="Couple walking in the city" class="gallery-img">
+                    <div class="gallery-quote">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"You are my today and all of my tomorrows."</p>
+                        <div class="gallery-date">
+                            <i class="far fa-calendar-alt"></i> 16 Aug 2025 | City Exploration
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 10 -->
+                <div class="gallery-item">
+                    <img src="10.jpg" alt="Couple walking in the city" class="gallery-img">
+                    <div class="gallery-quote">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"You are my today and all of my tomorrows."</p>
+                        <div class="gallery-date">
+                            <i class="far fa-calendar-alt"></i> 12 Nov 2025 | Guru Ghar
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 11 -->
+                <div class="gallery-item">
+                    <img src="11.jpg" alt="Couple walking in the city" class="gallery-img">
+                    <div class="gallery-quote">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"You are my today and all of my tomorrows."</p>
+                        <div class="gallery-date">
+                            <i class="far fa-calendar-alt"></i> 13 Nov 2025 | Zoo
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 12 -->
+                <div class="gallery-item">
+                    <img src="12.jpg" alt="Couple walking in the city" class="gallery-img">
+                    <div class="gallery-quote">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"You are my today and all of my tomorrows."</p>
+                        <div class="gallery-date">
+                            <i class="far fa-calendar-alt"></i> 24 Nov 2025 | Happy
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Quotes Section -->
+    <section id="quotes" class="quotes-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Love Quotes</h2>
+                <p>Words that capture the essence of our relationship</p>
+            </div>
+            <div class="quotes-container">
+
+                <!-- Quote Card 1 -->
+                <div class="quote-card">
+                    <p>
+                        📅 28 November <br>
+
+                        💬:
+                        Aaj ka din tumhari yaadon ne aur bhi khoobsurat bana diya. Tumhari ek muskan hi meri poori
+                        thakan chura leti hai. <br>
+
+                        ❤️:
+                        Har lamha tumhari tasveer si chamak jaati hai,
+                        Khwabon mein ho ya yaadon mein—tum hi nazar aati ho.
+                    </p>
+
+                </div>
+                <!-- Quote Card 1 -->
+                <div class="quote-card">
+                    <p class="quote-text">📅 29 November <br>
+
+                        💬:
+                        Tumse baat karna mere din ka sabse accha hissa hota hai. Tum ho to har baat special lagti hai.
+                        <br>
+                        ❤️:
+                        Main lafzon mein kya tumhari tareef likhun,
+                        Tum to wo ehsaas ho jo sirf dil mehsoos karta hai.
+                    </p>
+
+                </div>
+                <!-- Quote Card 1 -->
+                <div class="quote-card">
+                    <p class="quote-text">
+                        📅 30 November <br>
+
+                        💬:
+                        Aaj dil ne fir se ek baat kahi—tum ho to sab kuch hai, tum binaa kuch bhi nahi.
+                        <br>
+                        ❤️:
+                        Mohabbat ka asli rang tab aata hai,
+                        Jab naam tumhara le kar dil muskura jaata hai.
+                    </p>
+
+                </div>
+                <!-- Quote Card 1 -->
+                <div class="quote-card">
+                    <p class="quote-text">
+                        📅 1 December <br>
+
+                        💬:
+                        December ki thand me bhi sabse garam cheez tumhari yaadein lagti hain.
+                        <br>
+                        ❤️:
+                        Thandi hawaon me bhi tumhari mehek si aati hai,
+                        Lagta hai door reh kar bhi tum dil ko chhoo jaati ho.
+                    </p>
+
+                </div>
+                <!-- Quote Card 1 -->
+                <div class="quote-card">
+                    <p class="quote-text">
+                        📅 2 December <br>
+
+                        💬:
+                        Aaj tumhari ek purani selfie dekhli… aur dil ne bola —
+                        “Ye ladki hi meri zindagi ka best decision hai.”
+                        <br>
+                        ❤️:
+                        Tumhari har tasveer me ek naya pyaar dikhta hai,
+                        Jaise meri zindagi ka har rang tumse hi nikla hai.
+                    </p>
+
+                </div>
+                <!-- Quote Card 1 -->
+                <div class="quote-card">
+                    <p class="quote-text">
+                        📅 3 December
+                        <br>
+                        💬:
+                        Aaj tumhari tarif kahin kho gayi thi, socho… phir tumhari selfie ne yaad dila diya ki tum kitni
+                        perfect ho.
+                        <br>
+                        ❤️:
+                        Wo group selfie pe gussa karti hai, par dil me rehna uska haq hai,
+                        Meri jaan, teri solo muskaan hi meri asli tasveer ka rang hai.
+                    </p>
+
+                </div>
+                <!-- Quote Card 1 -->
+                <div class="quote-card">
+                    <p class="quote-text">
+                        📅 4 December <br>
+
+                        💬:
+                        Aaj poora din bas ek hi baat yaad aati rahi—
+                        Tum ho to sab theek hai.
+                        Tumhari presence chahe online ho ya offline, dil ko sakoon mil hi jaata hai.
+                        <br>
+                        ❤️:
+                        Dil se nikalti har dhadkan me tera hi zikr hota hai,
+                        Main bewajah bhi hassu to log samjhe—kahin tu paas hoti hai.
+                    </p>
+
+                </div>
+                <!-- Quote Card 1 -->
+                <div class="quote-card">
+                    <p class="quote-text">
+                        📅 5 December <br>
+
+                        💬:
+                        Aaj tumhari baat nahi hui, par tumhari yaaden poora din mere sath bethi rahi.
+                        Sach kahu to tum binaa din adhoora lagta hai.
+                        <br>
+                        ❤️:
+                        Raat bhar chaand se teri baatein karta raha,
+                        Subah hui to hawaon me teri mehek mil gayi.
+                    </p>
+
+                </div>
+                <!-- Quote Card 1 -->
+                <div class="quote-card">
+                    <p class="quote-text">
+                        📅 6 December <br>
+
+                        💬:
+                        Aaj tumhari ek chhoti si “hmm” bhi sun lo na…
+                        to lagta hai poora din successful ho gaya.
+                        Tumhari awaaz mere liye ek comfort zone jaisi hai.
+                        <br>
+                        ❤️:
+                        Tumhari baat ka asar kuch yun dil par chhaya hai,
+                        Jaise thandi shaam me garam chai ka pyaala ho aya hai.
+                    </p>
+
+                </div>
+                <!-- Quote Card 1 -->
+                <div class="quote-card">
+                    <p class="quote-text">
+                        📅 7 December <br>
+
+                        💬:
+                        Aaj pata chala ki pyaar sirf “I love you” se nahi hota…
+                        Kabhi-kabhi sirf tumhara naam sun kar bhi dil bhar aata hai.
+                        <br>
+                        ❤️:
+                        Jis pal dil ne tera naam liya,
+                        Us pal khuda ne bhi muskura kar “dua qabool” kaha.
+                    </p>
+
+                </div>
+                <!-- Quote Card 1 -->
+                <div class="quote-card">
+                    <p class="quote-text">
+                        📅 8 December <br>
+
+                        💬:
+                        Aaj dil ne zor se ek baat boli—
+                        “Is ladki ko kabhi mat khona.”
+                        Tumhari simplicity, tumhari care… sab kuch dil ko itna pakad leta hai ki shabd kam pad jaate
+                        hain.
+                        <br>
+                        ❤️:
+                        Tu mili to zindagi ne ek naya rang le liya,
+                        Warna hum bhi bheed me khoya hua ek chehra the.
+                    </p>
+
+                </div>
+                <!-- Quote Card 1 -->
+                <div class="quote-card">
+                    <p class="quote-text">
+                        📅 9 December <br>
+
+                        💬:
+                        Aaj tumhari purani chat padh raha tha…
+                        Har line me tumhari muskaan, tumhara nakhra, tumhari care sab mehsoos ho raha tha.
+                        Sach me, tum ho to sab kuch beautiful lagta hai.
+                        <br>
+                        ❤️:
+                        Yaadon ki kitaab me tera naam sabse khoobsurat likha hai,
+                        Jise padhte hi dil me ek nasha sa chha jaata hai.
+                    </p>
+
+                </div>
+
+
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Story</h2>
+                <p>How we met and fell in love</p>
+            </div>
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="13.jpg" alt="Our first meeting">
+                </div>
+                <div class="about-text">
+                    <h3>From Strangers to Soulmates</h3>
+                    <div class="quote-card">
+                        <p class="quote-text">
+                
+                            This story began with a simple Instagram scroll.
+                            One day, I was casually checking my feed when I saw a girl named **Rashmi**. The
+                            moment I saw her, I felt like I had seen her somewhere before, maybe during my school days.
+                            My heart said, *“I know this girl.”*
+                            Out of curiosity, I messaged her… and luckily, she replied.
+
+                            As soon as she replied, I directly asked her, “Are you single?”
+                            She said yes, so I immediately asked, “Will you be my girlfriend?”
+                            But she refused. Her reason: “I’m not interested in all this.”
+                            I requested her to at least talk to me once, to know me better. But she said a dramatic
+                            line—
+                            **“Not possible in this lifetime.”**
+
+                            Then I made a mistake.
+                            I asked her, “Did you study in DAV Walmiki?”
+                            And that’s where the misunderstanding started.
+                            She got angry and said, “What else do you know? Who are you? How do you know about me?”
+                            I was telling the truth—that I had just seen her on the way to school years ago—but she
+                            didn’t believe me.
+                            She said, “Tell the truth or don’t message me again.”
+                            Since I was already telling the truth, I stopped messaging her.
+
+                            Maybe, by that time, she had developed a small soft corner for me, but because of her
+                            attitude or anger, she never accepted it.
+                            Once, she even messaged me from a fake ID just to judge me. But I don’t reply to unknown
+                            accounts—
+                            and maybe secretly, she liked that about me.
+
+                            Then one day, by mistake, I sent her a reel.
+                            She again got angry, “Why did you send this reel?”
+                            I said, “I can’t message you… so I sent a reel.”
+                            She said, “Don’t send this either.”
+                            I replied, “Okay.”
+                            She saw the message and didn’t respond… and I felt maybe the story ended there.
+
+                            But a few days later, she herself messaged me—
+                            **“Can we talk?”**
+                            And that’s where the story took a turn.
+
+                            We didn’t even realize how casual conversations turned into comfort, comfort into trust,
+                            trust into attachment, and attachment into feelings.
+
+                            The same Rashmi who once said,
+                            **“Nothing is possible in this lifetime,”**
+                            one day told me—
+                            **“I’ve started liking you…”**
+
+                            And that moment filled my life with happiness.
+
+                            Today, Rashmi is not just a girl.
+                            She is my happiness, my peace, my habit, and my soulmate.
+
+                            A journey that started from a simple Instagram scroll
+                            has now become the most beautiful story of my life.
+
+                            This isn’t the end of a chapter…
+                            It’s the beautiful beginning of our love story.
+
+                            
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="love-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">4+</span>
+                            <span class="stat-label">Years Together</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">∞</span>
+                            <span class="stat-label">Love</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">1,400+</span>
+                            <span class="stat-label">Days in Love</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">∞</span>
+                            <span class="stat-label">Memories Made</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Love<span>Story</span></h3>
+                    <p>A digital gallery of our love journey, capturing moments and words that define our relationship.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="far fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#quotes">Quotes</a></li>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Patna</li>
+                        <li><i class="fas fa-phone"></i> 1 4 3</li>
+                        <li><i class="far fa-envelope"></i> hello@lovestory.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 LoveStory. All rights reserved. Made with <i class="fas fa-heart"
+                        style="color: #e63946;"></i> for couples everywhere.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Lightbox functionality for gallery images
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const captionText = document.getElementById('modalCaption');
+        const closeBtn = document.querySelector('.close');
+
+        // Get all gallery images
+        const galleryImages = document.querySelectorAll('.gallery-img');
+
+        galleryImages.forEach(img => {
+            img.addEventListener('click', function () {
+                modal.style.display = 'block';
+                modalImg.src = this.src;
+
+                // Get the quote from the gallery item
+                const quote = this.parentElement.querySelector('.gallery-quote p').textContent;
+                const date = this.parentElement.querySelector('.gallery-date').textContent;
+
+                captionText.innerHTML = `<h3>${date}</h3><p>${quote}</p>`;
+            });
+        });
+
+        // Close the modal
+        closeBtn.addEventListener('click', function () {
+            modal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside the image
+        window.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Sticky navigation background on scroll
+        window.addEventListener('scroll', function () {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                nav.style.backdropFilter = 'blur(5px)';
+            } else {
+                nav.style.backgroundColor = 'white';
+                nav.style.backdropFilter = 'none';
+            }
+        });
+
+        // Add animation to gallery items when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe gallery items
+        document.querySelectorAll('.gallery-item, .quote-card').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(item);
+        });
+    </script>
+</body>
+
+</html>
